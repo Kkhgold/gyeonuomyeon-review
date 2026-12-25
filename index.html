@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ko-KR" class="transparentSkybridgeBackground desktopSkybridge light" data-theme="light" data-ready="codex-visualization" style="color-scheme: light; --safe-area-inset-top: 0px; --safe-area-inset-bottom: 0px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px; --corner-shape: round; --control-spacing: 12px; --cursor-interaction: pointer; --font-mono: ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, menlo, consolas, &quot;Liberation Mono&quot;, monospace; --font-sans: -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; --font-size-base: 16px; --font-weight-normal: 400; --radius: 8px; --radius-2xl: 16px; --radius-lg: 8px; --radius-md: 6px; --radius-sm: 4px; --visualize-paint-gutter: 5px;"><head><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>
+:where(html) { background-color: var(--background); }
+:where(body) {
+  margin: 0;
+  color: var(--foreground);
+}
+/* The sandbox expands the viewport by this padding and excludes it from the
+   measured height. Authored body resets must not move content across the frame. */
+html > body {
+  padding: var(--visualize-paint-gutter, 0px) !important;
+}</style>
+<script>globalThis.__codexVisualizationInitialGlobals={"statePersistence":"host","stateModelContext":"untrusted","visualizationStyleVariables":{"--accent":"rgb(232, 243, 254)","--accent-foreground":"rgb(44, 103, 197)","--background":"rgb(252, 252, 252)","--border":"rgba(0, 0, 0, 0.1)","--border-strong":"rgba(0, 0, 0, 0.15)","--card":"color-mix(in oklab, rgb(13, 13, 13) 5%, transparent)","--card-foreground":"rgb(13, 13, 13)","--corner-shape":"round","--control-spacing":"12px","--cursor-interaction":"pointer","--destructive":"rgb(146, 59, 15)","--font-mono":"ui-monospace, SFMono-Regular, \"SF Mono\", menlo, consolas, \"Liberation Mono\", monospace","--font-sans":"-apple-system-body, ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"","--font-size-base":"16px","--font-weight-normal":"400","--foreground":"rgb(13, 13, 13)","--input":"rgba(0, 0, 0, 0.15)","--muted":"color-mix(in srgb, rgb(13, 13, 13) 10%, transparent)","--muted-foreground":"rgb(143, 143, 143)","--popover":"rgb(255, 255, 255)","--popover-foreground":"rgb(13, 13, 13)","--primary":"rgb(44, 103, 197)","--primary-foreground":"rgb(255, 255, 255)","--radius":"8px","--radius-2xl":"16px","--radius-lg":"8px","--radius-md":"6px","--radius-sm":"4px","--ring":"rgb(1, 105, 204)","--secondary":"rgb(243, 243, 243)","--secondary-foreground":"rgb(13, 13, 13)","--blue":"rgb(2, 133, 255)","--orange":"rgb(251, 106, 34)","--green":"rgb(4, 184, 76)","--red":"rgb(250, 66, 62)","--purple":"rgb(146, 79, 247)","--yellow":"rgb(255, 195, 0)","--visualize-paint-gutter":"5px","--viz-series-1":"rgb(44, 103, 197)","--viz-series-2":"#f2893c","--viz-series-3":"#5ec978","--viz-series-4":"#ea77b0","--viz-series-5":"#9a7aeb","--viz-series-6":"#3db9b0"},"visualizationTheme":"light"};</script>
+<style id="codex-visualization-host-theme" data-visualization-theme="light">
+:root {}
+</style>
+<script>
+(() => {
+  // Host colors are defaults; later authored styles can give the same names
+  // their own meaning (for example, --muted as a chart's label color).
+  const hostStyles = document.getElementById("codex-visualization-host-theme");
+  const hostStyle = hostStyles.sheet.cssRules[0].style;
+  // Typography, geometry and interaction cursors still follow the host.
+  const styleForProperty = (property) =>
+    /^--(?:font-|radius|corner-shape$|control-spacing$|cursor-interaction$|icon-size$|page-content-inline-inset$|page-header-clearance$|text-page-body$|visualize-paint-gutter$)/.test(property)
+      ? document.documentElement.style
+      : hostStyle;
+  const initialGlobals =
+    globalThis.__codexVisualizationInitialGlobals ?? globalThis.openai;
+  delete globalThis.__codexVisualizationInitialGlobals;
+  if (initialGlobals?.statePersistence != null) {
+    globalThis.openai ??= {};
+    globalThis.openai.statePersistence = initialGlobals.statePersistence;
+    globalThis.openai.stateModelContext = initialGlobals.stateModelContext ?? "none";
+  }
+  if (!true) {
+    return;
+  }
+  let appliedProperties = [];
+  const applyHostStyleVariables = (styleVariables) => {
+    if (styleVariables == null || typeof styleVariables !== "object") {
+      return;
+    }
+    document.documentElement.toggleAttribute(
+      "data-visualize-page-inline-inset", typeof styleVariables["--page-content-inline-inset"] === "string",
+    );
+    document.documentElement.toggleAttribute(
+      "data-visualize-page-header", typeof styleVariables["--page-header-clearance"] === "string",
+    );
+    document.documentElement.toggleAttribute(
+      "data-visualize-live", typeof styleVariables["--font-line-height-base"] === "string",
+    );
+    for (const property of appliedProperties) {
+      styleForProperty(property).removeProperty(property);
+    }
+    appliedProperties = [];
+    for (const [property, value] of Object.entries(styleVariables)) {
+      if (property.startsWith("--") && typeof value === "string") {
+        styleForProperty(property).setProperty(property, value);
+        appliedProperties.push(property);
+      }
+    }
+  };
+
+  const syncHostStyles = (globals) => {
+    applyHostStyleVariables(globals?.visualizationStyleVariables);
+    if (globals?.visualizationTheme != null) {
+      hostStyles.dataset.visualizationTheme = globals.visualizationTheme;
+    }
+    const sandboxDocument = globalThis.frameElement?.ownerDocument;
+    if (sandboxDocument != null && globals?.visualizationTheme != null) {
+      let colorSchemeMeta = sandboxDocument.querySelector(
+        'meta[name="color-scheme"]',
+      );
+      if (colorSchemeMeta == null) {
+        colorSchemeMeta = sandboxDocument.createElement("meta");
+        colorSchemeMeta.name = "color-scheme";
+        sandboxDocument.head.appendChild(colorSchemeMeta);
+      }
+      colorSchemeMeta.content = globals.visualizationTheme;
+      sandboxDocument.documentElement.style.colorScheme =
+        globals.visualizationTheme;
+      sandboxDocument.documentElement.style.backgroundColor =
+        false
+          ? "transparent"
+          : hostStyle.getPropertyValue("--background");
+    }
+  };
+
+  syncHostStyles(initialGlobals);
+  globalThis.addEventListener("openai:set_globals", (event) => {
+    syncHostStyles(event.detail?.globals);
+  });
+})();
+</script>
+
+
+
+
+
+
+<script>
+(() => {
+  const reportEnvironmentError = (value) => {
+    globalThis[Symbol.for("openai.visualize.readiness")]?.onError?.();
+    const error = value instanceof Error ? value : new Error(String(value));
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_error__",
+        {
+          message: error.message,
+          name: error.name,
+          stack: error.stack,
+        },
+      )
+      .catch(() => {});
+  };
+  const scriptSourceForRepair = (source) => {
+    if (!source) { return ""; }
+    try {
+      const base = new globalThis.URL("https://visualization.invalid/");
+      const url = new globalThis.URL(source, base);
+      if (url.protocol !== "http:" && url.protocol !== "https:") {
+        return url.protocol;
+      }
+      url.username = "";
+      url.password = "";
+      url.search = "";
+      url.hash = "";
+      if (url.origin === base.origin && !source.startsWith("//")) {
+        return url.pathname;
+      }
+      return url.href;
+    } catch {
+      return "";
+    }
+  };
+
+  globalThis.addEventListener("error", (event) => {
+    if (event.target?.localName === "script") {
+      // A script's own onerror may render a fallback or load an alternative.
+      // Let that handler run; failures it throws still reach the global error path.
+      const handlesError = typeof event.target.onerror === "function";
+      globalThis.queueMicrotask(() => {
+        if (!handlesError && !event.defaultPrevented) {
+          const source = scriptSourceForRepair(
+            event.target.getAttribute("src")?.trim().slice(0, 2048),
+          );
+          const error = new Error(source
+            ? "Visualization script could not be loaded: " + source
+            : "Visualization script could not be loaded");
+          error.name = "VisualizationScriptLoadError";
+          reportEnvironmentError(error);
+        }
+      });
+    } else if (event.target === globalThis) {
+      // The browser defers resize notifications to another frame; no script threw.
+      if (event.error == null && (
+        event.message === "ResizeObserver loop completed with undelivered notifications." ||
+        event.message === "ResizeObserver loop limit exceeded"
+      )) {
+        return;
+      }
+      reportEnvironmentError(event.error ?? event.message);
+    }
+  }, true);
+  globalThis.addEventListener("unhandledrejection", (event) => {
+    reportEnvironmentError(event.reason);
+  });
+})();
+</script>
+<script id="codex-visualization-variants">
+(() => {
+  let previousSnapshot = "[]";
+  let roots = [];
+  const report = () => {
+    roots = Array.from(
+      document.querySelectorAll(".viz-carousel[data-active-variant]"),
+    ).slice(0, 32);
+    const selectedVariants = roots.flatMap((root, carousel) => {
+      const variant = root.dataset.activeVariant;
+      const label = root.getAttribute("aria-label")?.slice(0, 256);
+      return variant ? [{
+        carousel,
+        ...(label == null ? {} : { label }),
+        variant: variant.slice(0, 256),
+      }] : [];
+    });
+    const snapshot = JSON.stringify(selectedVariants);
+    if (snapshot !== previousSnapshot) {
+      previousSnapshot = snapshot;
+      void globalThis.openai.callTool("__codex_visualization_annotations__", {
+        type: "variants",
+        selectedVariants,
+      }).catch(() => {});
+    }
+  };
+  const observer = new MutationObserver((records) => {
+    if (records.some((record) => record.type === "attributes") || roots.some((root) => !root.isConnected)) {
+      report();
+    }
+  });
+  observer.observe(document, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["data-active-variant"],
+  });
+  report();
+  globalThis.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+})();
+</script>
+<script>
+(() => {
+  const selectorInRoot = (target, root) => {
+    const parts = [];
+    for (let element = target; element != null && parts.length < 64; element = element.parentElement) {
+      const id = element.id && globalThis.CSS?.escape?.(element.id);
+      if (id && id.length <= 256) {
+        const selector = ["#" + id, ...parts].join(" > ");
+        const matches = root.querySelectorAll(selector);
+        if (matches.length === 1 && matches[0] === target) {
+          return selector;
+        }
+      }
+      let index = 1;
+      for (let sibling = element.previousElementSibling; sibling != null; sibling = sibling.previousElementSibling) {
+        if (sibling.localName === element.localName) { index += 1; }
+      }
+      const tag = globalThis.CSS?.escape?.(element.localName) ?? element.localName;
+      parts.unshift(tag + ":nth-of-type(" + index + ")");
+      if (parts.join(" > ").length > 1024) { return null; }
+      if (element.parentElement == null) {
+        const selector = parts.join(" > ");
+        const matches = root.querySelectorAll(selector);
+        return matches.length === 1 && matches[0] === target ? selector : null;
+      }
+    }
+    return null;
+  };
+  const describeTarget = (element) => {
+    if (element == null || !element.isConnected) { return undefined; }
+    const tagName = element.localName.toLowerCase();
+    if (!/^[a-z][a-z0-9-]{0,63}$/.test(tagName)) { return undefined; }
+    const parts = [];
+    let current = element;
+    for (let depth = 0; depth < 16; depth += 1) {
+      const root = current.getRootNode();
+      const selector = selectorInRoot(current, root);
+      if (selector == null) { return undefined; }
+      parts.unshift(selector);
+      if (root === document) {
+        const selector = parts.length === 1 ? parts[0] : "shadow:" + parts.join(">>>");
+        if (selector.length > 1024) { return undefined; }
+        const label = (element.getAttribute("aria-label") || element.getAttribute("title") || "")
+          .replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/gu, " ")
+          .replace(/\s+/g, " ").trim().slice(0, 160);
+        return { selector, tagName, ...(label ? { label } : {}) };
+      }
+      if (!(root instanceof ShadowRoot) || root.mode !== "open") { return undefined; }
+      current = root.host;
+    }
+    return undefined;
+  };
+  let previousSnapshot = JSON.stringify({ isHovering: false });
+  const reportHover = (event, isHovering, isTouch = false, target) => {
+    const report = isTouch
+      ? { isHovering: false, pointerType: "touch" }
+      : { isHovering, ...(isHovering && target != null ? { target } : {}) };
+    const snapshot = JSON.stringify(report);
+    if (snapshot === previousSnapshot) {
+      return;
+    }
+    previousSnapshot = snapshot;
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_hover__",
+        { ...report, eventTime: globalThis.performance.timeOrigin + event.timeStamp },
+      )
+      .catch(() => {});
+  };
+
+  let hoveredElement;
+  let isTouchHover = false;
+  let latestHover = null;
+  let latestResetTime = 0;
+  const handlePointerHover = (event) => {
+    const isTouch = event.pointerType === "touch";
+    const element = isTouch ? undefined : event.composedPath().find((element) => element instanceof Element);
+    latestHover = { event, element, isTouch };
+    if (event.type === "pointermove" && element === hoveredElement && isTouch === isTouchHover) {
+      return;
+    }
+    hoveredElement = element;
+    isTouchHover = isTouch;
+    reportHover(event, !isTouch, isTouch, isTouch ? undefined : describeTarget(element));
+  };
+  const clearHover = (event) => {
+    hoveredElement = undefined;
+    isTouchHover = false;
+    latestHover = null;
+    reportHover(event, false);
+  };
+  globalThis.addEventListener("openai:set_globals", (event) => {
+    const resetTime = event.detail?.globals?.visualizationHoverReset;
+    if (typeof resetTime !== "number" || !Number.isFinite(resetTime) || resetTime <= latestResetTime) {
+      return;
+    }
+    latestResetTime = resetTime;
+    const latest = latestHover;
+    hoveredElement = undefined;
+    isTouchHover = false;
+    latestHover = null;
+    previousSnapshot = JSON.stringify({ isHovering: false });
+    // A host-observed exit can arrive after the pointer has already reentered.
+    if (latest != null && globalThis.performance.timeOrigin + latest.event.timeStamp > resetTime) {
+      latestHover = latest;
+      hoveredElement = latest.element;
+      isTouchHover = latest.isTouch;
+      reportHover(latest.event, !latest.isTouch, latest.isTouch,
+        latest.isTouch ? undefined : describeTarget(latest.element));
+    }
+  });
+  globalThis.addEventListener("pointerover", handlePointerHover, { capture: true });
+  // Moves between descendants in one shadow root do not emit pointerover outside
+  // that root. The identity guard avoids selector work while a target is unchanged.
+  globalThis.addEventListener("pointermove", handlePointerHover, { capture: true });
+  globalThis.addEventListener(
+    "pointerout",
+    (event) => {
+      if (event.pointerType !== "touch" && event.relatedTarget == null) {
+        clearHover(event);
+      }
+    },
+    { capture: true },
+  );
+  globalThis.addEventListener("pagehide", clearHover);
+})();
+</script>
+<script>
+(() => {
+  const report = (tool, args) => void globalThis.openai.callTool(tool, args).catch(() => {});
+  const reportInput = (method) => report("__codex_inline_visualization_input__", { method });
+  globalThis.addEventListener("pointerdown", () => reportInput("pointer"), { capture: true });
+  globalThis.addEventListener("keydown", (event) => {
+    if (!event.isComposing && event.key !== "Shift" && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      reportInput(["Tab","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key) ? "keyboard-navigation" : "keyboard");
+    }
+  }, { capture: true });
+
+  const bubbledClicks = new WeakSet();
+  globalThis.addEventListener("click", (event) => bubbledClicks.add(event));
+  globalThis.addEventListener("click", (event) => {
+    if (false && (!event.isTrusted || event.button !== 0 || event.detail === 0 ||
+        event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || globalThis.getSelection()?.isCollapsed === false)) return;
+    // Capture the path before a control can remove itself. Custom delegated
+    // controls can opt in with data-visualization-interactive.
+    const elements = event.composedPath().filter((target) => target instanceof Element);
+    const control = elements.find((element) => element.matches("button, input, select, textarea, label, summary, a[href],\naudio[controls], video[controls], [onclick], [data-visualization-interactive],\n[contenteditable]:not([contenteditable=\"false\"]), [role~=\"button\"], [role~=\"checkbox\"],\n[role~=\"combobox\"], [role~=\"gridcell\"], [role~=\"link\"], [role~=\"listbox\"], [role~=\"menuitem\"],\n[role~=\"menuitemcheckbox\"], [role~=\"menuitemradio\"], [role~=\"option\"], [role~=\"radio\"],\n[role~=\"scrollbar\"], [role~=\"searchbox\"], [role~=\"slider\"], [role~=\"spinbutton\"],\n[role~=\"switch\"], [role~=\"tab\"], [role~=\"textbox\"], [role~=\"treeitem\"]"));
+    const widgetControl = event.isTrusted && control != null &&
+      !control.matches('img, [role~="img"]') &&
+      !elements.some((element) => element.matches('a[href], [role~="link"]'));
+    const isInteractiveTarget = control != null || elements.some((element) =>
+      (element.hasAttribute("tabindex") && element.tabIndex >= 0) || (false && element.onclick != null)) ||
+      (elements[0] != null && getComputedStyle(elements[0]).cursor === "pointer");
+    // Picking a Design target cancels native focus and can leave Escape in the wrapper.
+    if (event.isTrusted && event.button === 0 && globalThis.openai?.visualizationAnnotation?.active &&
+      globalThis.frameElement?.ownerDocument.hasFocus() && !document.hasFocus()) {
+      globalThis.focus();
+    }
+    // Use a task, not a microtask: native dispatch can run microtasks between
+    // listeners. Propagation flags are reset when dispatch finishes:
+    // https://dom.spec.whatwg.org/#concept-event-dispatch
+    globalThis.setTimeout(() => report("__codex_inline_visualization_click__", {
+      ...(widgetControl ? {widgetControl: true} : {}),
+      isInteractive: isInteractiveTarget || event.defaultPrevented ||
+        (event.bubbles && !bubbledClicks.has(event)),
+    }), 0);
+  }, { capture: true });
+})();
+</script>
+<script>
+(() => {
+  const handlesArrows = (element) => element.matches('input, textarea, select, [role="slider"], [role="spinbutton"], [role="combobox"], [role="listbox"], [role="grid"], [role="tree"], [role="tablist"], [role="menu"]') ||
+    (element.scrollWidth > element.clientWidth && ["auto", "scroll"].includes(globalThis.getComputedStyle(element).overflowX));
+  globalThis.addEventListener("keydown", (event) => {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+      return;
+    }
+    const arrow = event.key === "ArrowLeft" || event.key === "ArrowRight";
+    const liveEscape = event.key === "Escape" && globalThis.document.documentElement.hasAttribute("data-visualize-live");
+    const shouldForward = () => liveEscape || (globalThis.openai?.displayMode === "fullscreen" && (event.key === "Escape" || arrow));
+    if (!shouldForward()) return;
+    const elements = event.composedPath().filter((node) => node instanceof HTMLElement);
+    if (arrow && (elements[0]?.matches(":read-write") || elements.some(handlesArrows))) return;
+    // Native controls consume Escape without preventing the keydown event.
+    if (liveEscape && (!event.isTrusted || event.repeat || event.composedPath().some((node) =>
+        node === globalThis.document || node instanceof globalThis.ShadowRoot
+          ? node.querySelector(':is(select:open, input:open, :modal, :popover-open:not([popover="manual" i]))')
+          : node instanceof HTMLElement && node.matches('input[type="search"]:read-write') && node.value))) { return; }
+    // Let the widget handle the key before forwarding it across the sandbox.
+    globalThis.setTimeout(() => {
+      if (!event.defaultPrevented && shouldForward()) {
+        void globalThis.openai?.callTool("__codex_inline_visualization_preview_key__", {
+          key: event.key,
+        }).catch(() => {});
+      }
+    }, 0);
+  });
+})();
+</script>
+
+<script>
+(() => {
+function startReporting(firstDraw) {
+  const contentRange = document.createRange();
+  let waitingForStreamRoot = false ? document.querySelector("main") : null;
+  const markStreamReady = () => {
+    waitingForStreamRoot = null;
+    globalThis.removeEventListener("openai:set_globals", onStreamGlobals);
+    void globalThis.openai.callTool("__codex_inline_visualization_ready__", {}).catch(() => {});
+  };
+  const onStreamGlobals = (event) => {
+    const update = event.detail?.globals?.__appBlockStream;
+    if (update?.isFinal) {
+      markStreamReady();
+    } else if (update != null) {
+      scheduleHeightReport();
+    }
+  };
+  const measureChild = (child, bodyStyle) => {
+    const rect = child.getBoundingClientRect();
+    // Child margins can collapse above the root without adding to its height.
+    // The host adds body padding separately.
+    return Math.max(child.scrollHeight, rect.height) + Math.max(
+      0,
+      rect.top - document.body.getBoundingClientRect().top - parseFloat(bodyStyle.paddingTop),
+    );
+  };
+  let previousMeasurement = null;
+  let lastReportedHeight;
+  let heightReportTimer = null;
+  const reportHeight = () => {
+    if (firstDraw && !firstDraw.canMeasure()) return;
+    const bodyChildren = Array.from(document.body.children).filter(
+      (element) =>
+        element.tagName !== "SCRIPT" &&
+        element.tagName !== "STYLE" &&
+        element.getAttribute("role") !== "tooltip",
+    );
+    const bodyStyle = globalThis.getComputedStyle(document.body);
+    const viewportWidth = globalThis.innerWidth;
+    const gutter = 2 * parseFloat(bodyStyle.getPropertyValue("--visualize-paint-gutter"));
+    // Follow the host inset even when the guest adds its own body padding.
+    const pageInset = parseFloat(bodyStyle.getPropertyValue("--page-content-inline-inset"));
+    const inlinePadding = Number.isFinite(pageInset) ? 2 * pageInset : gutter;
+    const contentWidth = Math.max(0, Math.round(viewportWidth - (
+      Number.isFinite(inlinePadding) ? inlinePadding : parseFloat(bodyStyle.paddingLeft) + parseFloat(bodyStyle.paddingRight)
+    )));
+    // Keep the last usable layout while a retained chart has no viewport.
+    if (contentWidth === 0 && previousMeasurement?.contentWidth > 0) return;
+    let contentHeight;
+    if (bodyChildren.length === 0) {
+      contentRange.selectNodeContents(document.body);
+      contentHeight = contentRange.getBoundingClientRect().height;
+    } else if (bodyChildren.length === 1) {
+      contentHeight = measureChild(bodyChildren[0], bodyStyle);
+    } else {
+      const bodyTop = document.body.getBoundingClientRect().top;
+      contentHeight = Math.max(
+        ...bodyChildren.map(
+          (bodyChild) => bodyChild.getBoundingClientRect().bottom - bodyTop,
+        ),
+      );
+    }
+    if (firstDraw && !firstDraw.expired && (contentHeight <= 0 || contentWidth <= 0)) return;
+    // A short first line is drawable before the chart is tall enough for a graphical preview.
+    // Check before deduplicating height: text can arrive inside a fixed-height empty box.
+    if (waitingForStreamRoot != null && contentWidth > 0 && (
+      contentHeight >= 32 ||
+      (contentHeight > 0 && waitingForStreamRoot.innerText.trim() !== "")
+    )) {
+      markStreamReady();
+    }
+    const viewportHeight = globalThis.innerHeight;
+    const previous = previousMeasurement;
+    const sameWidth = viewportWidth === previous?.viewportWidth && contentWidth === previous.contentWidth;
+    // At fractional zoom, innerHeight and CSS heights can round a pixel apart.
+    const matchesViewport = (height) => Math.abs(height - viewportHeight) <= 1;
+    const root = bodyChildren.length === 1 ? bodyChildren[0] : null;
+    const minimum = root && parseFloat(globalThis.getComputedStyle(root).minHeight);
+    let initialMinimum = matchesViewport(minimum) ? minimum : null;
+    let tracksViewportHeight = false;
+    if (
+      lastReportedHeight > 0 &&
+      initialMinimum != null &&
+      root === previous?.root &&
+      previous.initialMinimum != null
+    ) {
+      // Keep the same minimum while waiting for the host to resize the frame
+      // and when it acknowledges our height with the paint gutter added.
+      if (gutter > 0 && (
+        viewportHeight === previous.viewportHeight ||
+        matchesViewport(Math.ceil(lastReportedHeight) + gutter)
+      )) {
+        initialMinimum = previous.initialMinimum;
+        // A width-based minimum can match the viewport during a drag. Wait
+        // for a height-only resize before treating the match as feedback.
+        tracksViewportHeight = previous.tracksViewportHeight ||
+          (sameWidth && !matchesViewport(previous.viewportHeight));
+      }
+    }
+    previousMeasurement = {
+      contentHeight, contentWidth, viewportHeight, viewportWidth, root, initialMinimum, tracksViewportHeight,
+    };
+
+    // Measure wrapped content at the original minimum. Also correct any
+    // growth reported before the first height-only resize.
+    if (tracksViewportHeight && !matchesViewport(initialMinimum) && matchesViewport(contentHeight)) {
+      if (sameWidth && (previous.tracksViewportHeight || previous.viewportHeight === initialMinimum)) {
+        return;
+      }
+      const authoredStyle = root.getAttribute("style");
+      root.setAttribute("style", root.style.cssText + " min-height: " + initialMinimum + "px !important;");
+      try {
+        contentHeight = measureChild(root, bodyStyle);
+      } finally {
+        if (authoredStyle == null) {
+          root.removeAttribute("style");
+        } else {
+          root.setAttribute("style", authoredStyle);
+        }
+      }
+      if (sameWidth && contentHeight === lastReportedHeight) {
+        return;
+      }
+    } else if (
+      sameWidth &&
+      contentHeight - previous.contentHeight === viewportHeight - previous.viewportHeight
+    ) {
+      return;
+    }
+    lastReportedHeight = contentHeight;
+    const measured = globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_height__",
+        { height: contentHeight, width: contentWidth },
+      )
+      .catch(() => {});
+    if (firstDraw) {
+      readinessObserver.disconnect();
+      void firstDraw.revealAfter(measured).catch(() => {});
+      firstDraw = null;
+    }
+  };
+  const scheduleHeightReport = () => {
+    if (heightReportTimer != null) {
+      return;
+    }
+    // Offscreen frames can suspend animation callbacks while their content loads.
+    heightReportTimer = globalThis.setTimeout(() => {
+      heightReportTimer = null;
+      reportHeight();
+    }, 0);
+  };
+
+  // A nested panel or control can become visible without resizing the chart.
+  const readinessObserver = firstDraw ? new MutationObserver(scheduleHeightReport) : null;
+  if (readinessObserver) {
+    readinessObserver.observe(document.body, {
+      subtree: true, attributeFilter: ["hidden", "open", "inert"],
+    });
+    firstDraw.onChange = scheduleHeightReport;
+  }
+  const resizeObserver = new ResizeObserver(scheduleHeightReport);
+  const observeBodyChildren = () => {
+    for (const element of document.body.children) {
+      resizeObserver.observe(element);
+    }
+  };
+  resizeObserver.observe(document.body);
+  observeBodyChildren();
+  new MutationObserver(() => {
+    observeBodyChildren();
+    scheduleHeightReport();
+  }).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["style", "class", "height", "width"],
+  });
+  globalThis.addEventListener("resize", scheduleHeightReport);
+  if (waitingForStreamRoot != null) {
+    globalThis.addEventListener("openai:set_globals", onStreamGlobals);
+    if (globalThis.openai?.__appBlockStream?.isFinal) {
+      markStreamReady();
+    }
+  }
+  reportHeight();
+}
+
+  const readiness = Symbol.for("openai.visualize.readiness");
+  const tickets = new Map();
+  let hadError = false;
+  const reveal = () => {
+    document.documentElement.setAttribute("data-ready", "codex-visualization");
+  };
+  const componentOwnsSignal = () => false ||
+    globalThis[Symbol.for("openai.visualize.readiness.v1")]?.mounted;
+  const reportReady = () => {
+    if (!componentOwnsSignal()) {
+      void globalThis.openai.callTool("__codex_inline_visualization_ready__", {}).catch(() => {});
+    }
+  };
+  const mounts = globalThis[readiness] = {
+    expired: false,
+    onError() {
+      if (!true || hadError) return;
+      hadError = true;
+      this.onChange?.();
+    },
+    // A throwing script can leave another chart's ticket unfinished.
+    canRevealPartial() {
+      return hadError && Array.from(tickets.keys()).some((host) => tickets.get(host)?.done &&
+        host.isConnected && host.clientWidth > 0 && host.clientHeight > 0 &&
+        host.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
+    },
+    awaitReady(host) {
+      const ticket = { done: false };
+      tickets.set(host, ticket);
+      this.onChange?.();
+      return ticket;
+    },
+    ready(ticket) {
+      ticket.done = true;
+      this.onChange?.();
+    },
+    canReveal(host) {
+      if (tickets.get(host).done) return true;
+      // A closed disclosure can retain layout boxes but defer resize notifications.
+      let panel = host.closest("details:not([open])");
+      while (panel && host.checkVisibility) {
+        if (panel.checkVisibility?.() !== false) {
+          // The first summary stays visible. The browser supplies a control if omitted.
+          const summary = panel.querySelector(":scope > summary");
+          const opener = summary ?? panel;
+          // A nested control can gain height without resizing the chart.
+          if (opener.offsetHeight === 0 && this.onChange) {
+            this.openerObserver ??= new ResizeObserver(this.onChange);
+            this.openerObserver.observe(opener, { box: "border-box" });
+          }
+          return !summary?.contains(host) && !host.checkVisibility() &&
+            opener.offsetHeight > 0 && !opener.closest("[inert]") &&
+            opener.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+        }
+        panel = panel.parentElement?.closest("details:not([open])");
+      }
+      // A closed panel needs its controls before it can draw.
+      return host.clientWidth === 0 &&
+        Array.from(document.querySelectorAll("button, input, select, textarea, label, summary, a[href],\naudio[controls], video[controls], [onclick], [data-visualization-interactive],\n[contenteditable]:not([contenteditable=\"false\"]), [role~=\"button\"], [role~=\"checkbox\"],\n[role~=\"combobox\"], [role~=\"gridcell\"], [role~=\"link\"], [role~=\"listbox\"], [role~=\"menuitem\"],\n[role~=\"menuitemcheckbox\"], [role~=\"menuitemradio\"], [role~=\"option\"], [role~=\"radio\"],\n[role~=\"scrollbar\"], [role~=\"searchbox\"], [role~=\"slider\"], [role~=\"spinbutton\"],\n[role~=\"switch\"], [role~=\"tab\"], [role~=\"textbox\"], [role~=\"treeitem\"]"))
+          .some((control) => control.offsetHeight > 0);
+    },
+    canMeasure() {
+      if (this.expired) return true;
+      for (const host of tickets.keys()) {
+        if (host.isConnected && !this.canReveal(host)) return this.canRevealPartial();
+      }
+      return true;
+    },
+    async revealAfter(measured) {
+      this.close();
+      await measured;
+      reveal();
+      // A declared widget can still be waiting for its module to define it.
+      // An unused SDK import alone must not hold up the preview.
+      const awaitingDefinition = false && !this.expired && !componentOwnsSignal() &&
+        Array.from(document.querySelectorAll(":not(:defined)")).some(({ localName }) => /^(viz|dash)-/.test(localName));
+      if (awaitingDefinition) {
+        onDeadline = reportReady;
+      } else {
+        globalThis.clearTimeout(deadline);
+        reportReady();
+      }
+    },
+    close() {
+      tickets.clear();
+      this.openerObserver?.disconnect();
+      this.onChange = null;
+      delete globalThis[readiness];
+    },
+  };
+  // Static modules register their real hosts before DOMContentLoaded. A hung
+  // import can prevent that event, so start the deadline before the fragment.
+  let started = false;
+  const start = () => {
+    started = true;
+    if (tickets.size || false) {
+      startReporting(mounts);
+    } else {
+      mounts.close();
+      globalThis.clearTimeout(deadline);
+      reveal();
+      startReporting();
+    }
+  };
+  let onDeadline = () => {
+    mounts.expired = true;
+    reveal();
+    if (started) mounts.onChange?.();
+    else start();
+    globalThis.removeEventListener("DOMContentLoaded", start);
+  };
+  const deadline = globalThis.setTimeout(() => onDeadline(), 3000);
+  if (document.readyState === "loading") {
+    // The event reaches window after document listeners register widgets.
+    globalThis.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();
+</script>
+
+
+
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>겨누면 된다 | 기획 검토</title><style>*{box-sizing:border-box}body{margin:0;color:#182f31;background:#f4f6f2;font:16px/1.7 'Malgun Gothic',sans-serif;word-break:keep-all}main{max-width:880px;margin:auto}header,section{padding:clamp(17px,4vw,34px)}header{background:#103d3b;color:white;border-radius:18px}small,summary,b{font-weight:700}small{color:#a9edba;letter-spacing:1px}h1,h2,p{margin:8px 0}h1{font-size:clamp(29px,6vw,46px)}h2{font-size:21px}strong{color:#b8f593;font-size:30px}section{background:white;margin:12px 0;border-radius:16px}summary{cursor:pointer;color:#14715b;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:8px 3px;border-bottom:1px solid #ddd}td:first-child,th:first-child{text-align:left}i{display:block;height:7px;background:#19846b;border-radius:5px}em{color:#a53e25;font-style:normal;font-weight:bold}footer{font-size:13px;padding:13px;color:#466}a{color:#126653}</style><style>html, body, #root {
+      margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0;
+      
+    }
+html,body,#root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}html,body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Helvetica Neue,Arial,sans-serif!important}button,input,textarea,select{font-family:inherit}html{background-color:transparent}html.chatgptOled.dark,html.mobileSkybridge.dark{background-color:#000}@supports (font: -apple-system-body){html.mobileSkybridge{font:-apple-system-body}}html.desktopSkybridge.dark{background-color:#1e1e1e}html.transparentSkybridgeBackground,html.transparentSkybridgeBackground.dark{background-color:transparent}html.androidSkybridge,html.androidSkybridge body,html.androidSkybridge *{-webkit-tap-highlight-color:rgba(255,255,255,0)}html.androidSkybridge *::selection,html.androidSkybridge *::-moz-selection{background:#fff0;color:inherit}</style></head><body><main><header><small>GAME REVIEW　 /　 03　 ·　 2026.12.25</small><h1>겨누면 된다</h1><strong>78 / 100</strong>　기획자 종합 평가<p>2~8명 · 5분 · 야외 팀 점령전</p><p>2대2로 먼저 시험할 가치가 있다. 장비 제작에 투자하기 전에 판정에 대한 신뢰와 재경기 의사를 확인하자.</p></header><section><h2>01　친구를 구할 이유가 있다</h2>상대를 쓰러뜨려도 점수는 오르지 않는다. 두 지점을 나눠 지키다가 동료가 쓰러지면 자리를 지킬지, 구하러 갈지 선택해야 한다. 이 선택이 협동의 재미를 만든다.<details><summary>세부 평가 8개 항목 펼치기</summary>아이디어　90점<i style="width:90%"></i>게임성　85점<i style="width:85%"></i>기술 실현 가능성　70점<i style="width:70%"></i>접근성　75점<i style="width:75%"></i>사업성　80점<i style="width:80%"></i>안전성　65점<i style="width:65%"></i>확장성　85점<i style="width:85%"></i>기획 완성도　74점<i style="width:74%"></i><p>종합점수는 정성 평가이며 실측값이나 단순 평균이 아니다.</p></details></section><section><h2>02　사람을 찾아도 누구인지 모를 수 있다</h2><p>사진 400장을 거리별로 축소한 시험에서 12m 조건의 전신 탐지율은 97.8%였다. 개인을 식별하는 별도 시험에서는 후보가 늘수록 판정을 보류하는 경우가 늘었다.</p><b>옷차림으로 식별 · 왼쪽 등록 후 오른쪽 확인</b><table><tbody><tr><th>후보</th><th>정확</th><th>오인</th><th>보류</th></tr><tr><td>2명</td><td>78%<i style="width:78%"></i></td><td>1.31%</td><td>20.7%</td></tr><tr><td>4명</td><td>65.8%<i style="width:65.8%"></i></td><td>2.42%</td><td>31.8%</td></tr><tr><td>8명</td><td>56%<i style="width:56%"></i></td><td>3.18%</td><td>40.8%</td></tr></tbody></table><p><em>8명 조건에서 40.8% 보류.</em> 옷차림 단독 시험 결과다. 총 번호와 팔띠까지 결합한 앱의 실제 판정률은 아직 모른다. 팔띠 시험도 사진에 띠를 합성하고 팔 위치를 미리 알려 줬다.</p></section><section><h2>03　첫 플레이에서 확인할 세 가지</h2><p><b>안전</b>　출입을 통제한 공간에서 동의한 참가자끼리 시험한다. 비참가자 역할을 맡은 사람이 들어오거나 연결이 끊기면 모든 기기에서 경기가 멈추는지 확인한다.</p><p><b>대기 시간</b>　모두 명중하면 첫 판정부터 1초 만에 쓰러질 수 있다. 구조 대기는 최대 20초다. 10초와 20초를 번갈아 적용해 실제 참여 시간과 구조 성공 횟수를 비교한다.</p><p><b>다시 할 이유</b>　5분 경기가 끝난 직후 네 명에게 따로 재경기 의사를 묻는다. 기획서의 목표는 4명 중 3명이다. 거절한 이유와 억울했던 판정도 기록한다.</p></section><section><h2>04　4판에 담을 결정</h2>첫 시제품은 팔띠를 쓰는 2대2 점령전에 집중한다. 판정이 모호할 때는 이유를 표시하고, 경기 후에는 구조 횟수와 점령 기여 시간을 보여 준다. 재경기 의사를 확인한 뒤 장비 구매 의향과 대여 수요를 따로 조사한다.<details><summary>후속 모드 후보 6개 보기</summary>보물찾기 · 좀비 술래잡기 · 깃발 뺏기 · 가상 보스 레이드 · 영토 확장 · 협동 미션</details></section><footer>검토 범위　기획서 3판 HTML 및 시험 결과 JSON · 야외 실측 전<br><a href="https://github.com/Kkhgold/beoryeoya-sanda/commit/fd12caf326cdd3f85bcb03a55fc99583fa5225ba" target="_blank">GitHub 원본과 시험 자료 ↗</a></footer></main>
+
+
+
+<style>
+html, body {
+  scrollbar-width: none !important;
+  
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; }
+</style>
+<script>
+(() => {
+  let positioningReady = window.FloatingUIDOM
+    ? Promise.resolve(window.FloatingUIDOM)
+    : null;
+  const loadScript = (src) => new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () => {
+      script.remove();
+      reject(new Error("Could not load tooltip positioning"));
+    };
+    document.head.appendChild(script);
+  });
+  const loadPositioning = async () => {
+    const domUrl = "https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js";
+    const preload = document.createElement("link");
+    preload.rel = "preload";
+    preload.as = "script";
+    preload.href = domUrl;
+    document.head.appendChild(preload);
+    try {
+      if (window.FloatingUICore == null) {
+        await loadScript("https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js");
+      }
+      await loadScript(domUrl);
+      return window.FloatingUIDOM;
+    } finally {
+      preload.remove();
+    }
+  };
+  const getPositioning = () => positioningReady ??= loadPositioning().catch((error) => {
+    positioningReady = null;
+    throw error;
+  });
+  const tooltipPlacements = new Set(["top", "right", "bottom", "left"]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  let activeTrigger = null;
+  let tooltip = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) => {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest("[data-tooltip]");
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =>
+    target?.nodeType != null && trigger.contains(target);
+  const getContent = (trigger) =>
+    trigger.getAttribute("data-tooltip")?.trim() ?? "";
+  const getPlacement = (trigger) => {
+    const placement = trigger.getAttribute("data-tooltip-placement");
+    return tooltipPlacements.has(placement) ? placement : "top";
+  };
+  const getTooltip = () => {
+    if (tooltip == null) {
+      tooltip = document.createElement("div");
+      tooltip.id = tooltipId;
+      tooltip.className = "tooltip";
+      tooltip.setAttribute("role", "tooltip");
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) => {
+    const ids = new Set(
+      (trigger.getAttribute("aria-describedby") ?? "")
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute("aria-describedby");
+    } else {
+      trigger.setAttribute("aria-describedby", [...ids].join(" "));
+    }
+  };
+  const closeTooltip = () => {
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+  };
+  const updatePosition = (trigger, floating, { computePosition, flip, offset, shift, size }) => {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              "--tooltip-available-width",
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              "--tooltip-available-height",
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: "fixed",
+    })
+      .then(({ x, y }) => {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = "visible";
+      })
+      .catch(() => {
+        if (activeTrigger === trigger && request === positionRequest) {
+          closeTooltip();
+        }
+      });
+  };
+  const openTooltip = (trigger) => {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = "hidden";
+    floating.style.transform = "translate(0, 0)";
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    const request = positionRequest;
+    void getPositioning().then((positioning) => {
+      if (request !== positionRequest || !trigger.isConnected) return;
+      autoUpdateCleanup = positioning.autoUpdate(trigger, floating, () => {
+        updatePosition(trigger, floating, positioning);
+      });
+    }).catch(() => {
+      if (request === positionRequest) closeTooltip();
+    });
+  };
+  const handlePointerOpen = (event) => {
+    if (event.pointerType === "touch") {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    openTooltip(trigger);
+  };
+  const handlePointer = (event) => {
+    lastPointerWasTouch =
+      event.type === "pointerdown" && event.pointerType === "touch";
+  };
+  const handleTouchClick = (event) => {
+    const isTouch = event.pointerType === "touch" || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch && activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() => {
+      if (activeTrigger === trigger && !trigger.isConnected) {
+        closeTooltip();
+      }
+    }, 0);
+  };
+  const handleLeave = (event) => {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) => {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(":focus-visible")) {
+      openTooltip(trigger);
+    }
+  };
+  const handleKeyDown = (event) => {
+    if (event.key === "Escape") {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) => {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) => {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  // Pinned Plot versions center plain text on dots, even when it covers
+  // the whole mark. Match by position because Plot sorts dots by radius.
+  const placePointLabels = (group) => {
+    const dots = group.previousElementSibling;
+    if (
+      !dots?.matches('g[aria-label="dot"]') ||
+      group.getAttribute("transform") !== dots.getAttribute("transform") ||
+      getComputedStyle(group).textAnchor !== "middle"
+    ) return;
+
+    const radii = new Map();
+    for (const dot of dots.querySelectorAll("circle")) {
+      const center = `translate(${dot.getAttribute("cx")},${dot.getAttribute("cy")})`;
+      radii.set(center, Math.max(radii.get(center) ?? 0, dot.r.baseVal.value));
+    }
+    // Plot uses 0.32em for a single, vertically centered line. Keep other
+    // alignments and labels that fit, and measure all labels before moving any.
+    const offsets = [];
+    for (const label of group.querySelectorAll('text[y="0.32em"]:not([dy])')) {
+      const r = radii.get(label.getAttribute("transform"));
+      if (!r) continue;
+      const box = label.getBBox();
+      if (!box.width || Math.hypot(box.width, box.height) <= 2 * r) continue;
+      const clearance = r + 3;
+      const y = label.transform.baseVal.getItem(0).matrix.f;
+      const top = y >= clearance + box.height
+        ? -clearance - box.height
+        : clearance;
+      offsets.push([label, top - box.y]);
+    }
+    for (const [label, offset] of offsets) {
+      label.setAttribute("dy", offset);
+      label.classList.add("viz-point-label");
+    }
+  };
+  const discover = (element) => {
+    if (element.shadowRoot) listen(element.shadowRoot);
+    if (element.hasAttribute("data-plot-auto-ink")) placePointLabels(element);
+    // A guide alone identifies the selected value on a single trend line.
+    if (element.matches('g[aria-label="line"] > path:only-child')) {
+      const plot = element.parentElement.parentElement;
+      if (
+        plot?.querySelector(':scope > g[aria-label="dot"]') &&
+        plot.querySelectorAll(':scope > g:is([aria-label="line"], [aria-label="area"])')
+          .length === 1
+      ) plot.classList.add("viz-scatter-trend");
+    }
+    if (element.matches('.viz-scatter-trend > g > line[data-plot-highlight="guide"]')) {
+      // Paint the guide behind the dots so it doesn't bisect them.
+      const group = element.parentElement;
+      const dots = group.parentElement.querySelector(':scope > g[aria-label="dot"]');
+      if (dots?.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_FOLLOWING) {
+        dots.before(group);
+      }
+    }
+    if (!positioningReady && element.hasAttribute("data-tooltip")) {
+      // Start loading before the first hover. openTooltip retries on failure.
+      void getPositioning().catch(() => {});
+    }
+  };
+  const discoverRoots = (node) => {
+    if (node.nodeType === Node.ELEMENT_NODE) discover(node);
+    for (const element of node.querySelectorAll("*")) discover(element);
+  };
+  const listen = (root) => {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) => {
+      for (const { type, target, addedNodes } of records) {
+        // A filter can change a metric while its Info button keeps focus.
+        if (type === "attributes" && target === activeTrigger) {
+          const content = getContent(activeTrigger);
+          if (content) getTooltip().textContent = content;
+          else closeTooltip();
+        }
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host && !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger && !activeTrigger.isConnected) closeTooltip();
+    });
+    observer.observe(root, { childList: true, subtree: true, attributeFilter: ["data-tooltip"] });
+    roots.set(root, () => {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () => {
+    closeTooltip();
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  // Back/forward cache restores this same document with its current listeners.
+  window.addEventListener("pagehide", (event) => {
+    if (!event.persisted) destroy();
+  });
+})();
+</script>
+<script id="codex-visualization-tabs">
+(() => {
+  const selector = '.nav[role="tablist"] [role="tab"]';
+  const disabled = ':disabled,[aria-disabled="true"]';
+  const selectTab = (selected) => {
+    const panelId = selected.getAttribute("aria-controls");
+    for (const tab of selected.closest('[role="tablist"]').querySelectorAll('[role="tab"]')) {
+      const active = tab === selected;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+      const id = tab.getAttribute("aria-controls");
+      const panel = id && document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden && selected.id) {
+          panel.setAttribute("aria-labelledby", selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) => {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === "click") {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]'),
+    ).filter((candidate) => !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === "Home") {
+      next = 0;
+    } else if (event.key === "End") {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll('.nav[role="tablist"]')) {
+    const selected =
+      list.querySelector('[role="tab"][aria-selected="true"]') ??
+      list.querySelector('[role="tab"].active') ??
+      list.querySelector('[role="tab"]');
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener("click", interact);
+  document.addEventListener("keydown", interact);
+  window.addEventListener("pagehide", (event) => {
+    if (event.persisted) return;
+    document.removeEventListener("click", interact);
+    document.removeEventListener("keydown", interact);
+  });
+})();
+</script>
+<script id="codex-visualization-carousel">
+  (() => {
+    for (const root of document.querySelectorAll(".viz-carousel")) {
+      const panels = Array.from(
+        root.querySelectorAll(":scope > [data-variant]"),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute("role", "group");
+      panels.forEach((panel, index) => {
+        panel.hidden = index !== 0;
+        panel.setAttribute("role", "group");
+        if (!panel.hasAttribute("aria-label")) {
+          panel.setAttribute("aria-label", panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement("div");
+      controls.className = "viz-carousel-controls";
+      // Portable copy of the settings dropdown's legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      <button type="button" class="viz-carousel-previous cursor-interaction"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
+      <details class="viz-carousel-picker">
+        <summary class="cursor-interaction">
+          <span class="viz-carousel-count tabular-nums"></span>
+          <span class="viz-carousel-name"></span>
+          <svg class="viz-carousel-caret" width="14" height="14" viewBox="0 0 20 21" fill="none" aria-hidden="true" focusable="false">
+            <path d="M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z" fill="currentColor" stroke="currentColor" stroke-width="0.6" />
+          </svg>
+        </summary>
+        <div class="viz-carousel-options"></div>
+      </details>
+      <button type="button" class="viz-carousel-next cursor-interaction"><i data-lucide="chevron-right" aria-hidden="true"></i></button>`;
+      const previous = controls.querySelector(".viz-carousel-previous");
+      const next = controls.querySelector(".viz-carousel-next");
+      const picker = controls.querySelector(".viz-carousel-picker");
+      const summary = picker.querySelector("summary");
+      const count = controls.querySelector(".viz-carousel-count");
+      const name = controls.querySelector(".viz-carousel-name");
+      const options = controls.querySelector(".viz-carousel-options");
+      const status = document.createElement("span");
+      status.className = "sr-only";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      status.setAttribute("aria-atomic", "true");
+      previous.setAttribute(
+        "aria-label",
+        root.dataset.previousLabel ?? "Previous variant",
+      );
+      next.setAttribute("aria-label", root.dataset.nextLabel ?? "Next variant");
+
+      let active = 0;
+      let mousePointerId = null;
+      let summaryPointerHandled = false;
+      summary.addEventListener("pointerdown", (event) => {
+        summaryPointerHandled =
+          event.pointerType === "mouse" && event.button === 0 && !event.ctrlKey;
+        if (!summaryPointerHandled) {
+          return;
+        }
+        event.preventDefault();
+        summary.focus({ preventScroll: true });
+        picker.open = !picker.open;
+        mousePointerId = picker.open ? event.pointerId : null;
+      });
+      summary.addEventListener("click", (event) => {
+        if (summaryPointerHandled && event.detail > 0) {
+          event.preventDefault();
+        }
+      });
+      const choices = panels.map((panel, index) => {
+        const choice = document.createElement("button");
+        choice.type = "button";
+        choice.className = "cursor-interaction";
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener("click", () => {
+          select(index);
+          summary.focus();
+        });
+        choice.addEventListener("pointerup", (event) => {
+          if (
+            picker.open &&
+            event.pointerType === "mouse" &&
+            event.button === 0 &&
+            event.pointerId === mousePointerId
+          ) {
+            choice.click();
+          }
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) => {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) => {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            "aria-current",
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        mousePointerId = null;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener("click", () =>
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener("click", () =>
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          mousePointerId = null;
+          summary.focus();
+          return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+        const index = choices.indexOf(document.activeElement);
+        let nextIndex;
+        if (event.key === "ArrowDown") {
+          nextIndex = index < 0 ? active : (index + 1) % choices.length;
+        } else if (event.key === "ArrowUp") {
+          nextIndex = index < 0 ? active : (index + choices.length - 1) % choices.length;
+        } else if (picker.open && event.key === "Home") {
+          nextIndex = 0;
+        } else if (picker.open && event.key === "End") {
+          nextIndex = choices.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        picker.open = true;
+        choices[nextIndex].focus();
+      });
+      picker.addEventListener("focusout", (event) => {
+        if (!picker.contains(event.relatedTarget)) {
+          picker.open = false;
+          mousePointerId = null;
+        }
+      });
+      const dismiss = (event) => {
+        if (!summary.contains(event.target)) {
+          mousePointerId = null;
+        }
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const endPointerSelection = () => {
+        mousePointerId = null;
+      };
+      const sizePicker = () => {
+        root.style.setProperty(
+          "--viz-carousel-picker-height",
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener("toggle", sizePicker);
+      window.addEventListener("resize", sizePicker);
+      document.addEventListener("pointerdown", dismiss);
+      document.addEventListener("pointerup", endPointerSelection);
+      document.addEventListener("pointercancel", endPointerSelection);
+      window.addEventListener("blur", endPointerSelection);
+      window.addEventListener("pagehide", (event) => {
+        if (event.persisted) return;
+        document.removeEventListener("pointerdown", dismiss);
+        document.removeEventListener("pointerup", endPointerSelection);
+        document.removeEventListener("pointercancel", endPointerSelection);
+        window.removeEventListener("blur", endPointerSelection);
+        window.removeEventListener("resize", sizePicker);
+      });
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+</script>
+<script id="codex-visualization-lucide" async="" src="https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js"></script>
+<script>
+(() => {
+  const initialize = () => {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById("codex-visualization-lucide")
+    ?.addEventListener("load", initialize, { once: true });
+})();
+</script>
+</body></html>
